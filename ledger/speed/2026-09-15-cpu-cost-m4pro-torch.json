@@ -1,0 +1,409 @@
+{
+ "label": "m4pro-torch-fp32",
+ "model": "ThakiCloud/SKILLRET-Edge-22M-int4",
+ "path": "sentence-transformers → model.safetensors (int4 값 fp16 저장, fp32 연산; 정수 커널 아님)",
+ "n_queries": 512,
+ "query_tokens": {
+  "mean": 271.779296875,
+  "p50": 267.0,
+  "max": 629
+ },
+ "max_seq_length": 128,
+ "pinned_cores": null,
+ "cpu": {
+  "platform": "darwin",
+  "machine": "arm64",
+  "model": "Apple M4 Pro",
+  "cores": 12,
+  "logical": 12,
+  "perf_cores": 8,
+  "eff_cores": 4
+ },
+ "torch": "2.12.0",
+ "torch_parallel_info": [
+  "ATen/Parallel:",
+  "\tat::get_num_threads() : 8",
+  "\tat::get_num_interop_threads() : 12",
+  "OpenMP 202011",
+  "\tomp_get_max_threads() : 8",
+  "MKLDNN not found"
+ ],
+ "env": {
+  "OMP_NUM_THREADS": null,
+  "OMP_WAIT_POLICY": null,
+  "KMP_BLOCKTIME": null,
+  "MKL_NUM_THREADS": null
+ },
+ "rows": [
+  {
+   "threads": 1,
+   "batch": 1,
+   "cpu_ms_per_query": 15.597696000000001,
+   "cpu_ms_spread": [
+    14.938375249999996,
+    15.778109750000002
+   ],
+   "wall_ms_per_query": 19.513439941420074,
+   "cores_equiv": 0.808576539931778,
+   "idle_burn_cpu_ms_per_s": 0.09036799999861955,
+   "reps": 3
+  },
+  {
+   "threads": 1,
+   "batch": 2,
+   "cpu_ms_per_query": 15.060045499999994,
+   "cpu_ms_spread": [
+    14.699078500000004,
+    15.693766500000011
+   ],
+   "wall_ms_per_query": 21.607275716803542,
+   "cores_equiv": 0.7204525484593993,
+   "idle_burn_cpu_ms_per_s": 0.07500799999604624,
+   "reps": 3
+  },
+  {
+   "threads": 1,
+   "batch": 4,
+   "cpu_ms_per_query": 13.755729999999994,
+   "cpu_ms_spread": [
+    13.581710999999997,
+    14.033026000000003
+   ],
+   "wall_ms_per_query": 16.357481771478888,
+   "cores_equiv": 0.840944235315283,
+   "idle_burn_cpu_ms_per_s": 0.061439999996082406,
+   "reps": 3
+  },
+  {
+   "threads": 1,
+   "batch": 8,
+   "cpu_ms_per_query": 13.825124999999993,
+   "cpu_ms_spread": [
+    13.597878000000009,
+    13.912832000000014
+   ],
+   "wall_ms_per_query": 18.063311117174408,
+   "cores_equiv": 0.765370474456104,
+   "idle_burn_cpu_ms_per_s": 0.1556480000033389,
+   "reps": 3
+  },
+  {
+   "threads": 1,
+   "batch": 16,
+   "cpu_ms_per_query": 13.102453999999986,
+   "cpu_ms_spread": [
+    12.830574000000011,
+    13.227571999999965
+   ],
+   "wall_ms_per_query": 16.780586669938202,
+   "cores_equiv": 0.7808102456556268,
+   "idle_burn_cpu_ms_per_s": 0.2764799999823708,
+   "reps": 3
+  },
+  {
+   "threads": 1,
+   "batch": 32,
+   "cpu_ms_per_query": 13.536240000000005,
+   "cpu_ms_spread": [
+    13.187170999999998,
+    14.190633000000009
+   ],
+   "wall_ms_per_query": 13.722116128889184,
+   "cores_equiv": 0.9864542664452567,
+   "idle_burn_cpu_ms_per_s": 0.19302399999787667,
+   "reps": 3
+  },
+  {
+   "threads": 1,
+   "batch": 64,
+   "cpu_ms_per_query": 11.562531000000043,
+   "cpu_ms_spread": [
+    11.530582999999982,
+    11.718150000000039
+   ],
+   "wall_ms_per_query": 11.914868896496955,
+   "cores_equiv": 0.9828339547448663,
+   "idle_burn_cpu_ms_per_s": 0.164863999998488,
+   "reps": 3
+  },
+  {
+   "threads": 2,
+   "batch": 1,
+   "cpu_ms_per_query": 19.321471000000034,
+   "cpu_ms_spread": [
+    10.576046000000005,
+    19.821452999999988
+   ],
+   "wall_ms_per_query": 30.350857421865385,
+   "cores_equiv": 0.636603794464154,
+   "idle_burn_cpu_ms_per_s": 0.08499200001210738,
+   "reps": 3
+  },
+  {
+   "threads": 2,
+   "batch": 2,
+   "cpu_ms_per_query": 17.840334000000013,
+   "cpu_ms_spread": [
+    13.203166000000044,
+    17.84052399999997
+   ],
+   "wall_ms_per_query": 21.28072412108395,
+   "cores_equiv": 0.8383419614149507,
+   "idle_burn_cpu_ms_per_s": 0.18636800001559095,
+   "reps": 3
+  },
+  {
+   "threads": 2,
+   "batch": 4,
+   "cpu_ms_per_query": 15.814031999999978,
+   "cpu_ms_spread": [
+    15.401306000000003,
+    16.042853999999995
+   ],
+   "wall_ms_per_query": 21.314630535158585,
+   "cores_equiv": 0.741933198134242,
+   "idle_burn_cpu_ms_per_s": 0.06348800002342614,
+   "reps": 3
+  },
+  {
+   "threads": 2,
+   "batch": 8,
+   "cpu_ms_per_query": 16.17586600000004,
+   "cpu_ms_spread": [
+    14.834648000000005,
+    16.22861600000003
+   ],
+   "wall_ms_per_query": 19.961627115236524,
+   "cores_equiv": 0.8103480696547603,
+   "idle_burn_cpu_ms_per_s": 0.06246399999554342,
+   "reps": 3
+  },
+  {
+   "threads": 2,
+   "batch": 16,
+   "cpu_ms_per_query": 16.013096000000004,
+   "cpu_ms_spread": [
+    14.877676000000006,
+    16.305192000000023
+   ],
+   "wall_ms_per_query": 17.56221191405416,
+   "cores_equiv": 0.9117926647488819,
+   "idle_burn_cpu_ms_per_s": 0.04300800003420591,
+   "reps": 3
+  },
+  {
+   "threads": 2,
+   "batch": 32,
+   "cpu_ms_per_query": 14.90155999999998,
+   "cpu_ms_spread": [
+    14.562202000000024,
+    15.109266000000066
+   ],
+   "wall_ms_per_query": 13.39604541016115,
+   "cores_equiv": 1.1278900255548108,
+   "idle_burn_cpu_ms_per_s": 0.07372799996119284,
+   "reps": 3
+  },
+  {
+   "threads": 2,
+   "batch": 64,
+   "cpu_ms_per_query": 13.82541600000009,
+   "cpu_ms_spread": [
+    12.78075199999995,
+    13.86654800000009
+   ],
+   "wall_ms_per_query": 9.07701342771361,
+   "cores_equiv": 1.5231238898235877,
+   "idle_burn_cpu_ms_per_s": 0.08191999995688093,
+   "reps": 3
+  },
+  {
+   "threads": 4,
+   "batch": 1,
+   "cpu_ms_per_query": 23.404779999999903,
+   "cpu_ms_spread": [
+    22.944627999999966,
+    28.840948000000033
+   ],
+   "wall_ms_per_query": 29.950696613269656,
+   "cores_equiv": 0.7961246297028867,
+   "idle_burn_cpu_ms_per_s": 0.04300799997736249,
+   "reps": 3
+  },
+  {
+   "threads": 4,
+   "batch": 2,
+   "cpu_ms_per_query": 20.04237200000003,
+   "cpu_ms_spread": [
+    19.8547,
+    20.638084
+   ],
+   "wall_ms_per_query": 22.042045166017488,
+   "cores_equiv": 0.9324299164308817,
+   "idle_burn_cpu_ms_per_s": 0.07782399995903688,
+   "reps": 3
+  },
+  {
+   "threads": 4,
+   "batch": 4,
+   "cpu_ms_per_query": 17.740331999999913,
+   "cpu_ms_spread": [
+    17.59927200000011,
+    18.09123200000007
+   ],
+   "wall_ms_per_query": 15.02027522852245,
+   "cores_equiv": 1.1868119320398627,
+   "idle_burn_cpu_ms_per_s": 0.0778240000158803,
+   "reps": 3
+  },
+  {
+   "threads": 4,
+   "batch": 8,
+   "cpu_ms_per_query": 16.38490799999992,
+   "cpu_ms_spread": [
+    16.283928000000003,
+    16.969776000000046
+   ],
+   "wall_ms_per_query": 13.3439545898284,
+   "cores_equiv": 1.2717201550532462,
+   "idle_burn_cpu_ms_per_s": 0.16998400002421477,
+   "reps": 3
+  },
+  {
+   "threads": 4,
+   "batch": 16,
+   "cpu_ms_per_query": 16.876711999999962,
+   "cpu_ms_spread": [
+    15.845836000000002,
+    17.025199999999963
+   ],
+   "wall_ms_per_query": 11.86672330663896,
+   "cores_equiv": 1.409261814538573,
+   "idle_burn_cpu_ms_per_s": 0.04300800003420591,
+   "reps": 3
+  },
+  {
+   "threads": 4,
+   "batch": 32,
+   "cpu_ms_per_query": 16.414064000000007,
+   "cpu_ms_spread": [
+    16.156143999999983,
+    16.60676400000005
+   ],
+   "wall_ms_per_query": 9.641881427739918,
+   "cores_equiv": 1.683940091268956,
+   "idle_burn_cpu_ms_per_s": 0.04505600003312793,
+   "reps": 3
+  },
+  {
+   "threads": 4,
+   "batch": 64,
+   "cpu_ms_per_query": 15.658655999999937,
+   "cpu_ms_spread": [
+    14.58718400000003,
+    15.802144000000018
+   ],
+   "wall_ms_per_query": 8.29448697851376,
+   "cores_equiv": 1.7681772362774675,
+   "idle_burn_cpu_ms_per_s": 0.15155200003391656,
+   "reps": 3
+  },
+  {
+   "threads": 8,
+   "batch": 1,
+   "cpu_ms_per_query": 27.83797599999982,
+   "cpu_ms_spread": [
+    27.544288000000083,
+    27.943816000000066
+   ],
+   "wall_ms_per_query": 31.47866105271646,
+   "cores_equiv": 0.8843443484899283,
+   "idle_burn_cpu_ms_per_s": 0.07372799996119284,
+   "reps": 3
+  },
+  {
+   "threads": 8,
+   "batch": 2,
+   "cpu_ms_per_query": 22.78655200000013,
+   "cpu_ms_spread": [
+    22.600127999999884,
+    22.971855999999846
+   ],
+   "wall_ms_per_query": 29.70770304492021,
+   "cores_equiv": 0.767025036083914,
+   "idle_burn_cpu_ms_per_s": 0.08192000007056777,
+   "reps": 3
+  },
+  {
+   "threads": 8,
+   "batch": 4,
+   "cpu_ms_per_query": 18.749160000000266,
+   "cpu_ms_spread": [
+    18.64639999999995,
+    19.229527999999885
+   ],
+   "wall_ms_per_query": 16.599898763672627,
+   "cores_equiv": 1.1232839588640087,
+   "idle_burn_cpu_ms_per_s": 0.07782399995903688,
+   "reps": 3
+  },
+  {
+   "threads": 8,
+   "batch": 8,
+   "cpu_ms_per_query": 17.417784000000047,
+   "cpu_ms_spread": [
+    17.251336000000173,
+    17.826159999999813
+   ],
+   "wall_ms_per_query": 14.50505029296778,
+   "cores_equiv": 1.2289623020915788,
+   "idle_burn_cpu_ms_per_s": 0.1720320000231368,
+   "reps": 3
+  },
+  {
+   "threads": 8,
+   "batch": 16,
+   "cpu_ms_per_query": 16.79637600000006,
+   "cpu_ms_spread": [
+    16.303240000000052,
+    17.38648000000009
+   ],
+   "wall_ms_per_query": 10.355172769550336,
+   "cores_equiv": 1.679013994930679,
+   "idle_burn_cpu_ms_per_s": 0.07782399995903688,
+   "reps": 3
+  },
+  {
+   "threads": 8,
+   "batch": 32,
+   "cpu_ms_per_query": 15.625680000000086,
+   "cpu_ms_spread": [
+    15.578976000000022,
+    17.003303999999943
+   ],
+   "wall_ms_per_query": 10.296812093770313,
+   "cores_equiv": 1.6513173053130814,
+   "idle_burn_cpu_ms_per_s": 0.07782399995903688,
+   "reps": 3
+  },
+  {
+   "threads": 8,
+   "batch": 64,
+   "cpu_ms_per_query": 15.178296000000202,
+   "cpu_ms_spread": [
+    13.668639999999899,
+    15.627607999999737
+   ],
+   "wall_ms_per_query": 8.222840169935353,
+   "cores_equiv": 1.8458702451125877,
+   "idle_burn_cpu_ms_per_s": 0.07372799996119284,
+   "reps": 3
+  }
+ ],
+ "timestamp": "2026-09-15T11:49:33+0900",
+ "honest_caveats": [
+  "단일 프로세스·순차 호출 측정 — 동시 요청 서버의 큐잉/컨텍스트 스위치는 포함 안 됨",
+  "reps 중앙값, 셀별 spread 병기",
+  "이 기계 이 커널 조합의 값 — 다른 CPU 로 일반화 금지"
+ ]
+}

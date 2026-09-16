@@ -3,6 +3,8 @@
 Measurements, analysis code and the paper source for *Where Post-Training Quantization
 Breaks Text Embedders: A Measured Map Across Four Embedder Families*.
 
+Paper: [arXiv:2609.16391](https://arxiv.org/abs/2609.16391) (cs.IR, cross-listed cs.CL). Cite it via `CITATION.cff`.
+
 ## What is here
 
 - `ledger/` — every arm, with per-query scores. Five checkpoints, four families, three

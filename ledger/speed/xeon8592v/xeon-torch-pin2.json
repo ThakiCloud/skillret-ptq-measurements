@@ -1,0 +1,149 @@
+{
+ "label": "xeon-torch-pin2",
+ "model": "./model",
+ "backend": "torch",
+ "onnx": null,
+ "path": "sentence-transformers → model.safetensors (int4 값 fp16 저장, fp32 연산; 정수 커널 아님)",
+ "n_queries": 512,
+ "query_tokens": {
+  "mean": 271.779296875,
+  "p50": 267.0,
+  "max": 629
+ },
+ "max_seq_length": 128,
+ "pinned_cores": [
+  0,
+  1
+ ],
+ "cpu": {
+  "platform": "linux",
+  "machine": "x86_64",
+  "model": "INTEL(R) XEON(R) PLATINUM 8592V",
+  "logical": 256,
+  "affinity": [
+   0,
+   1
+  ]
+ },
+ "torch": "2.9.0+cu130",
+ "torch_parallel_info": [
+  "ATen/Parallel:",
+  "\tat::get_num_threads() : 2",
+  "\tat::get_num_interop_threads() : 128",
+  "OpenMP 201511 (a.k.a. OpenMP 4.5)",
+  "\tomp_get_max_threads() : 2",
+  "Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications"
+ ],
+ "env": {
+  "OMP_NUM_THREADS": null,
+  "OMP_WAIT_POLICY": null,
+  "KMP_BLOCKTIME": null,
+  "MKL_NUM_THREADS": null
+ },
+ "rows": [
+  {
+   "threads": 2,
+   "batch": 1,
+   "cpu_ms_per_query": 33.08593749999999,
+   "cpu_ms_spread": [
+    33.08593749999998,
+    33.105468750000014
+   ],
+   "wall_ms_per_query": 16.55795568785834,
+   "cores_equiv": 1.9981897598784688,
+   "idle_burn_cpu_ms_per_s": 10.000000000005116,
+   "reps": 3
+  },
+  {
+   "threads": 2,
+   "batch": 2,
+   "cpu_ms_per_query": 29.58984375000001,
+   "cpu_ms_spread": [
+    29.492187500000018,
+    29.648437499999986
+   ],
+   "wall_ms_per_query": 14.813182870966557,
+   "cores_equiv": 1.9988109526659004,
+   "idle_burn_cpu_ms_per_s": 0.0,
+   "reps": 3
+  },
+  {
+   "threads": 2,
+   "batch": 4,
+   "cpu_ms_per_query": 26.035156249999968,
+   "cpu_ms_spread": [
+    25.859375000000018,
+    26.230468750000014
+   ],
+   "wall_ms_per_query": 13.036810217272432,
+   "cores_equiv": 1.9979137349192098,
+   "idle_burn_cpu_ms_per_s": 0.0,
+   "reps": 3
+  },
+  {
+   "threads": 2,
+   "batch": 8,
+   "cpu_ms_per_query": 24.667968749999993,
+   "cpu_ms_spread": [
+    24.45312500000002,
+    25.136718750000007
+   ],
+   "wall_ms_per_query": 12.416310088156024,
+   "cores_equiv": 1.986666050139998,
+   "idle_burn_cpu_ms_per_s": 9.999999999990905,
+   "reps": 3
+  },
+  {
+   "threads": 2,
+   "batch": 16,
+   "cpu_ms_per_query": 23.105468750000025,
+   "cpu_ms_spread": [
+    22.92968749999996,
+    23.320312499999996
+   ],
+   "wall_ms_per_query": 11.787816888499947,
+   "cores_equiv": 1.9601143255407576,
+   "idle_burn_cpu_ms_per_s": 9.999999999990905,
+   "reps": 3
+  },
+  {
+   "threads": 2,
+   "batch": 32,
+   "cpu_ms_per_query": 25.80078124999996,
+   "cpu_ms_spread": [
+    25.449218750000004,
+    26.171874999999957
+   ],
+   "wall_ms_per_query": 13.224568941950565,
+   "cores_equiv": 1.9509733257282607,
+   "idle_burn_cpu_ms_per_s": 0.0,
+   "reps": 3
+  },
+  {
+   "threads": 2,
+   "batch": 64,
+   "cpu_ms_per_query": 27.34375000000011,
+   "cpu_ms_spread": [
+    26.738281249999996,
+    27.949218750000004
+   ],
+   "wall_ms_per_query": 14.027556291694054,
+   "cores_equiv": 1.9497650128658073,
+   "idle_burn_cpu_ms_per_s": 0.0,
+   "reps": 3
+  }
+ ],
+ "timestamp": "2026-09-15T03:09:56+0000",
+ "honest_caveats": [
+  "단일 프로세스·순차 호출 측정 — 동시 요청 서버의 큐잉/컨텍스트 스위치는 포함 안 됨",
+  "reps 중앙값, 셀별 spread 병기",
+  "이 기계 이 커널 조합의 값 — 다른 CPU 로 일반화 금지"
+ ],
+ "rename_note": "잡 이름·라벨은 EPYC 을 가정하고 지었으나 파드가 앉은 노드는 Intel Xeon Platinum 8592V 였다 — cpu 필드가 정본. 파일명·라벨을 xeon 으로 고쳤다",
+ "pod": {
+  "cpu_limit_vcpu": 8,
+  "mem": "16Gi",
+  "host_logical_cpus": 256,
+  "note": "cgroup quota 8 vCPU, cpuset 미고정 — 256 스레드 호스트를 다른 테넌트와 공유"
+ }
+}

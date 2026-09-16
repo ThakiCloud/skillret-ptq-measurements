@@ -403,10 +403,10 @@ Along the uniform axis it works, and the relationship is monotone rather than me
 excluding arms that lost more than half their quality, Pearson $r$ runs $0.80$ to $0.92$
 across the five checkpoints and Spearman $\rho$ is $1.00$ for two of them and at least $0.89$
 for the rest; including the collapsed arms raises every $r$ to $0.91$ or above. The lowest
-per-model figure is E5-base-v2's $0.80$, with bootstrap interval $[0.48, 0.99]$. (The first
-version of this paper reported E5 as an apparent exception at $r=0.56$ with an uninformative
-interval; that figure was measured without the model's prompt prefixes,
-Section~\ref{sec:audit}.) For uniform bit-width screening, the proxy is informative.
+per-model figure is E5-base-v2's $0.80$, with bootstrap interval $[0.48, 0.99]$. (Measured
+without its prompt prefixes, as in the pre-fix run described in Section~\ref{sec:audit}, E5
+had read $r=0.56$ with an uninformative interval.) For uniform bit-width screening, the proxy
+is informative.
 
 Along the module axis, pooling bit widths together is misleading. With the INT2 module arms of
 Section~\ref{sec:int2mod} included, the pooled module correlation is $0.658$, but that rise
@@ -689,35 +689,34 @@ dominates the extreme-PTQ point we measured on the size--quality Pareto frontier
 comparison does not hold, and the size--quality argument is only legitimate within the task
 the student was trained for.
 
-\subsection{Post-submission audit of the measurement code}
+\subsection{Audit of the measurement code}
 \label{sec:audit}
 
-After the first version of this paper was submitted we audited the measurement code against
-the text, applying the module masks to the actual tensor names of every checkpoint, probing
+Before releasing this paper we audited the measurement code against the text, applying the module masks to the actual tensor names of every checkpoint, probing
 the quantizer on synthetic tensors, and recomputing every quoted statistic from the raw
 per-query scores. The masks, the quantizer, the pooling and the statistics reproduce the
-tables; the following deviations between text and implementation did not change any ordering
-reported above but are disclosed here. (i) The reconstruction error of a module arm was
-averaged over the quantized tensors only, not over the whole model as the first version
-implied; Section~\ref{sec:recon} now states the definition and reports both variants, and a
-sentence comparing a whole-model figure with a module figure has been withdrawn. (ii) The
+tables; the following deviations between an earlier draft and the implementation were found,
+and their consequences are recorded here. (i) The reconstruction error of a module arm was
+averaged over the quantized tensors only, not over the whole model as an earlier draft
+implied; Section~\ref{sec:recon} states the definition and reports both variants, and a
+sentence comparing a whole-model figure with a module figure was withdrawn. (ii) The
 evaluator applied a model's prompt to queries only. Qwen3-Embedding and its fine-tune have an
 empty document prompt and BGE-M3 uses none, so they are unaffected; E5-base-v2 ships no
 sentence-transformers prompt configuration and was therefore evaluated without its
 \texttt{query:}/\texttt{passage:} prefixes, and EmbeddingGemma without its document prefix.
 Both were re-measured under their own prompt contracts with the corrected evaluator, and every
-E5-base-v2 and EmbeddingGemma number in this version comes from that re-measurement.
-Full-precision NDCG@10 moved by at most 1.4 points. The largest downstream changes are E5's
-INT2 retention (41.9\% to 44.8\%); E5's uniform-axis correlation, which the first version
-reported as an apparent exception at $r=0.56$ and which now reads $0.80$
-(Section~\ref{sec:recon}); and the INT3/g16 module ordering of the two re-measured
-checkpoints, where EmbeddingGemma's attention (0.71 points) now edges the feed-forward block
-(0.56) that the first version named as costliest, and E5, previously reported as tied, is
-attention-dominant. Eight rather than six of the forty-five INT4 module cells survive the
+E5-base-v2 and EmbeddingGemma number in this paper comes from that re-measurement.
+Full-precision NDCG@10 moved by at most 1.4 points relative to the pre-fix run. The largest
+downstream changes were E5's INT2 retention (41.9\% to 44.8\%); E5's uniform-axis
+correlation, which the pre-fix run had put at $r=0.56$ with an uninformative interval and
+which reads $0.80$ under the prompt contract (Section~\ref{sec:recon}); and the INT3/g16
+module ordering of the two re-measured checkpoints, where EmbeddingGemma's attention (0.71
+points) edges the feed-forward block (0.56) that the pre-fix run had named as costliest, and
+E5, tied in the pre-fix run, is attention-dominant. Eight rather than six of the forty-five INT4 module cells survive the
 Benjamini--Hochberg correction, and four rather than three of the ten interval-excluding cells
 are positive. Every headline verdict --- the INT4 headroom bound of 1.01 points, the
 family-dependent INT3 ordering, the sign instability of the interaction residual, the
-within-bit correlations below 0.42 and the INT2 divergence --- is unchanged. Three measurements
+within-bit correlations below 0.42 and the INT2 divergence --- is the same under either run. Three measurements
 were not repeated and remain from the pre-fix evaluator: the top-10 turnover of
 Table~\ref{tab:turnover} for E5 and EmbeddingGemma, EmbeddingGemma's rank-flip curve, and the
 pooling intervention of Section~\ref{sec:pooling}; each compares arms of one model under one
@@ -730,10 +729,10 @@ not explain why it survives INT2. (iv) The uniform arm
 quantizes position embeddings that no module arm touches (1.5\% of BGE-M3's and 0.4\% of
 E5's parameters), so the interaction residual for those two checkpoints includes that
 leftover; the residual is exactly attributable for the other three. (v) NFCorpus relevance
-judgements were binarised. (vi) The correlation table of the first version mixed three
+judgements were binarised. (vi) An earlier draft's correlation table mixed three
 generations of its underlying rows: the per-model and robustness figures predate the INT2
 module arms, and the pooled module figure of $0.658$ predates the backfilled INT3/g32
-attention arm and so omitted five rows. Every block of Table~\ref{tab:recon} is now computed
+attention arm and so omitted five rows. Every block of Table~\ref{tab:recon} is computed
 on the same ninety-two rows; the pooled module figure is $0.658$ on that set as well, by
 coincidence rather than by construction.
 

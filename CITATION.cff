@@ -17,3 +17,19 @@ abstract: >-
   quantization across five embedding checkpoints from four architecture
   families, including module-isolated INT2 and INT3 arms and the packed
   artifact sizes cited in the paper.
+identifiers:
+  - type: other
+    value: "arXiv:2609.16391"
+    description: "arXiv preprint (cs.IR, cs.CL)"
+preferred-citation:
+  type: article
+  title: >-
+    Where Post-Training Quantization Breaks Text Embedders:
+    A Measured Map Across Four Embedder Families
+  authors:
+    - family-names: Han
+      given-names: Hyojung
+      affiliation: ThakiCloud
+  year: 2026
+  journal: "arXiv preprint arXiv:2609.16391"
+  url: "https://arxiv.org/abs/2609.16391"

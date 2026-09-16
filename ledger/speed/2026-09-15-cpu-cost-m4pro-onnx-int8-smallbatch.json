@@ -1,0 +1,138 @@
+{
+ "label": "m4pro-onnx-int8-smallbatch",
+ "model": "ThakiCloud/SKILLRET-Edge-22M-int4",
+ "backend": "onnx",
+ "onnx": "/private/tmp/claude-501/-Users-hanhyojung-thaki-ai-platform-strategy/2510bab3-133f-4cc2-8981-115065b72abd/scratchpad/sr22m-int4-onnx/model-int8.onnx",
+ "path": "onnxruntime CPUExecutionProvider · model-int8.onnx (dynamic int8 = 실제 정수 MatMul 커널; fp32 = 비교용)",
+ "n_queries": 240,
+ "query_tokens": {
+  "mean": 262.1875,
+  "p50": 259.5,
+  "max": 607
+ },
+ "max_seq_length": 128,
+ "pinned_cores": null,
+ "cpu": {
+  "platform": "darwin",
+  "machine": "arm64",
+  "model": "Apple M4 Pro",
+  "cores": 12,
+  "logical": 12,
+  "perf_cores": 8,
+  "eff_cores": 4
+ },
+ "torch": "2.12.0",
+ "torch_parallel_info": [
+  "ATen/Parallel:",
+  "\tat::get_num_threads() : 8",
+  "\tat::get_num_interop_threads() : 12",
+  "OpenMP 202011",
+  "\tomp_get_max_threads() : 8",
+  "MKLDNN not found"
+ ],
+ "env": {
+  "OMP_NUM_THREADS": null,
+  "OMP_WAIT_POLICY": null,
+  "KMP_BLOCKTIME": null,
+  "MKL_NUM_THREADS": null
+ },
+ "rows": [
+  {
+   "threads": 1,
+   "batch": 1,
+   "cpu_ms_per_query": 8.687832533333331,
+   "cpu_ms_spread": [
+    8.49669653333333,
+    8.709161866666658
+   ],
+   "wall_ms_per_query": 8.624097916678389,
+   "cores_equiv": 1.007754437947608,
+   "idle_burn_cpu_ms_per_s": 0.1443199999986433,
+   "reps": 3
+  },
+  {
+   "threads": 1,
+   "batch": 2,
+   "cpu_ms_per_query": 9.421538666666669,
+   "cpu_ms_spread": [
+    8.982282133333335,
+    9.582007999999991
+   ],
+   "wall_ms_per_query": 8.93599427084458,
+   "cores_equiv": 1.0608959109633238,
+   "idle_burn_cpu_ms_per_s": 0.05030399999839119,
+   "reps": 3
+  },
+  {
+   "threads": 1,
+   "batch": 3,
+   "cpu_ms_per_query": 8.757067733333319,
+   "cpu_ms_spread": [
+    8.704345066666663,
+    8.785939733333342
+   ],
+   "wall_ms_per_query": 8.160117187496022,
+   "cores_equiv": 1.0715666794244907,
+   "idle_burn_cpu_ms_per_s": 0.07219200000108117,
+   "reps": 3
+  },
+  {
+   "threads": 1,
+   "batch": 4,
+   "cpu_ms_per_query": 8.917123733333332,
+   "cpu_ms_spread": [
+    8.86336373333334,
+    9.335138666666671
+   ],
+   "wall_ms_per_query": 8.248659029110664,
+   "cores_equiv": 1.0789319602208092,
+   "idle_burn_cpu_ms_per_s": 0.03737599999809049,
+   "reps": 3
+  },
+  {
+   "threads": 1,
+   "batch": 5,
+   "cpu_ms_per_query": 9.193977599999995,
+   "cpu_ms_spread": [
+    8.785478399999997,
+    9.25163840000002
+   ],
+   "wall_ms_per_query": 8.616703295835274,
+   "cores_equiv": 1.073686546045009,
+   "idle_burn_cpu_ms_per_s": 0.05939199999716038,
+   "reps": 3
+  },
+  {
+   "threads": 1,
+   "batch": 6,
+   "cpu_ms_per_query": 8.809019199999984,
+   "cpu_ms_spread": [
+    8.665571200000008,
+    8.884607999999973
+   ],
+   "wall_ms_per_query": 8.243971179156992,
+   "cores_equiv": 1.068540756458682,
+   "idle_burn_cpu_ms_per_s": 0.03712000000177795,
+   "reps": 3
+  },
+  {
+   "threads": 1,
+   "batch": 8,
+   "cpu_ms_per_query": 8.746857599999972,
+   "cpu_ms_spread": [
+    8.740223999999971,
+    8.763453866666639
+   ],
+   "wall_ms_per_query": 8.13984583334483,
+   "cores_equiv": 1.0745811559584586,
+   "idle_burn_cpu_ms_per_s": 0.03353600000366441,
+   "reps": 3
+  }
+ ],
+ "timestamp": "2026-09-15T11:57:30+0900",
+ "honest_caveats": [
+  "단일 프로세스·순차 호출 측정 — 동시 요청 서버의 큐잉/컨텍스트 스위치는 포함 안 됨",
+  "reps 중앙값, 셀별 spread 병기",
+  "이 기계 이 커널 조합의 값 — 다른 CPU 로 일반화 금지"
+ ]
+}
